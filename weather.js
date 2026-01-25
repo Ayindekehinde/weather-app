@@ -137,7 +137,8 @@ async function  updateWeatherInfo(city){
 
    currentDatetxt.textContent = getCurrentDate()
    console.log(getCurrentDate())
-   weatherSummaryImg.src = `asset/${getweathericon(id)}`
+  weatherSummaryImg.src = `asset/${getWeatherIcon(id, weatherData.weather[0].icon)}`
+
 
    await updateForecastsInfo(city)
 
@@ -168,7 +169,7 @@ function updateForecastsItems(weatherData){
    console.log(weatherData)
    const {
     dt_txt:date,
-    weather: [{ id }],
+    weather: [{ id, icon}],
     main: {temp}
    } = weatherData
 
@@ -181,7 +182,7 @@ function updateForecastsItems(weatherData){
    const forecastItem = `
     <div class="forecast-item">
             <h5 class="forecast-item-date regular-txt">${dateResult}</h5>
-            <img src="asset/${getweathericon(id)}" width="120px" class="forecast-item-img">
+            <img src="asset/${getweathericon(id, icon)}" width="120px" class="forecast-item-img">
             <h5 class="forecast-item-temp">${Math.round(temp)} °C</h5>
      </div>
    `
@@ -190,9 +191,10 @@ function updateForecastsItems(weatherData){
 }
 
 function showDisplaySection(section){
-   [weatherInfoSection, searchCitySection, notFoundSection].forEach(section => section.style.display = 'none');
+   [weatherInfoSection, searchCitySection, notFoundSection].forEach(sec => sec.style.display = 'none');
 
    section.style.display = 'flex'
 
 
 }
+
