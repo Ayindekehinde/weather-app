@@ -57,7 +57,6 @@ body::before{
     outline: none;
     font-weight: 500;
     transition: 0.2s border;
-    font-size:16px;
 }
 input, button, textarea{
     font-size:16px;
@@ -169,4 +168,5 @@ input, button, textarea{
     object-fit:container;
 
 }
+
 
