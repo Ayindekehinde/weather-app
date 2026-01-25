@@ -57,6 +57,10 @@ body::before{
     outline: none;
     font-weight: 500;
     transition: 0.2s border;
+    font-size:16px;
+}
+input, button, textarea{
+    font-size:16px;
 }
 .city-input:focus{
     border: 3px solid rgba(0, 0, 0, 0.15);
@@ -165,3 +169,4 @@ body::before{
     object-fit:container;
 
 }
+
