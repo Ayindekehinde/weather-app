@@ -125,7 +125,7 @@ async function  updateWeatherInfo(city){
    const {
     name: country,
     main: {temp, humidity},
-    weather:[{id, main}],
+    weather:[{id, main, icon}],
     wind: {speed}
    } = weatherData
    
@@ -182,7 +182,7 @@ function updateForecastsItems(weatherData){
    const forecastItem = `
     <div class="forecast-item">
             <h5 class="forecast-item-date regular-txt">${dateResult}</h5>
-            <img src="asset/${getweatherIcon(id, icon)}" width="120px" class="forecast-item-img">
+            <img src="asset/${getWeatherIcon(id, icon)}" width="120px" class="forecast-item-img">
             <h5 class="forecast-item-temp">${Math.round(temp)} °C</h5>
      </div>
    `
@@ -197,5 +197,6 @@ function showDisplaySection(section){
 
 
 }
+
 
 
