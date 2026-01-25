@@ -98,7 +98,7 @@ function getWeatherIcon(id, iconCode) {
     // ================= CLEAR =================
     if (id === 800) {
         return isNight
-            ? 'night_full_moon_clear.png'
+            ? 'night_half_moon_clear.png'
             : 'day_clear.png';
     }
 
@@ -109,9 +109,9 @@ function getWeatherIcon(id, iconCode) {
             : 'day_partial_cloud.png';
     }
 
-    if (id === 803 || id === 804) {
-        return 'cloudy.png';
-    }
+    if (id === 803) return 'cloudy.png';
+if (id === 804) return 'overcast.png';
+
 
     // ================= FALLBACK =================
     return 'weatherc.png';
@@ -213,6 +213,7 @@ function showDisplaySection(section){
 
 
 }
+
 
 
 
