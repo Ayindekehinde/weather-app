@@ -45,33 +45,77 @@ cityInput.addEventListener('keydown', (event) =>{
 
    return response.json()
 }
-function getWeatherIcon(id, iconCode){
-    // Thunderstorm
-    if(id >= 200 && id <= 232) return 'thunderstorm.png';
-    if(id >= 300 && id <= 321) return 'drizzle.png';
-    if(id >= 500 && id <= 531) return 'rain.png';
-    if(id >= 600 && id <= 622){
-        if(id === 611 || id === 612) return 'sleet.png';
-        if(id === 622) return 'snowthunder.png';
-        return 'snow.png';
-    }
-    if(id >= 701 && id <= 781){
-        if(id === 781) return 'tornado.png';
-        if(id === 711 || id === 721 || id === 741) return 'fog.png';
-        if(id === 701) return 'mist.png';
-        if(id === 751 || id === 762 || id === 771) return 'wind.png';
-        return 'atmosphere.png';
-    }
-    if(id === 800) return 'clear.png';
-    if(id >= 801 && id <= 804){
-        if(id === 801 || id === 802) return 'partialcloud.png';
-        if(id === 803 || id === 804) return 'cloudy.png';
-    }
-    if(id >= 905 && id <= 957) return 'wind.png';
 
-    return 'weatherc.png'; // fallback
+
+function getWeatherIcon(id, iconCode) {
+    const isNight = iconCode.endsWith('n');
+
+    // ================= THUNDER =================
+    if (id >= 200 && id <= 232) {
+        if (id === 202 || id === 212 || id === 221) {
+            return isNight
+                ? 'night_full_moon_rain_thunder.png'
+                : 'day_rain_thunder.png';
+        }
+        return 'thunder.png';
+    }
+
+    // ================= DRIZZLE / RAIN =================
+    if (id >= 300 && id <= 531) {
+        return isNight
+            ? 'night_full_moon_rain.png'
+            : 'day_rain.png';
+    }
+
+    // ================= SNOW / SLEET =================
+    if (id >= 600 && id <= 622) {
+        if (id === 611 || id === 612) {
+            return isNight
+                ? 'night_full_moon_sleet.png'
+                : 'day_sleet.png';
+        }
+
+        if (id === 622) {
+            return isNight
+                ? 'night_full_moon_snow_thunder.png'
+                : 'day_snow_thunder.png';
+        }
+
+        return isNight
+            ? 'night_full_moon_snow.png'
+            : 'day_snow.png';
+    }
+
+    // ================= ATMOSPHERE =================
+    if (id >= 701 && id <= 781) {
+        if (id === 701) return 'mist.png';
+        if (id === 741) return 'fog.png';
+        if (id === 781) return 'tornado.png';
+        if (id === 771) return 'wind.png';
+        return 'overcast.png';
+    }
+
+    // ================= CLEAR =================
+    if (id === 800) {
+        return isNight
+            ? 'night_full_moon_clear.png'
+            : 'day_clear.png';
+    }
+
+    // ================= CLOUDS =================
+    if (id === 801 || id === 802) {
+        return isNight
+            ? 'night_half_moon_partial_cloud.png'
+            : 'day_partial_cloud.png';
+    }
+
+    if (id === 803 || id === 804) {
+        return 'cloudy.png';
+    }
+
+    // ================= FALLBACK =================
+    return 'weatherc.png';
 }
-
 
 
 function getCurrentDate(){
@@ -169,6 +213,7 @@ function showDisplaySection(section){
 
 
 }
+
 
 
 
