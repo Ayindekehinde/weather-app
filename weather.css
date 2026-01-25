@@ -159,6 +159,9 @@ body::before{
     margin-top: 25%;
 }
 .section-message img{
-    height: 180px;
-    width: fit-content;
+    max-width: 100%;
+    height:auto;
+    max-height: 180px;
+    object-fit:container;
+
 }
