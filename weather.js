@@ -45,61 +45,33 @@ cityInput.addEventListener('keydown', (event) =>{
 
    return response.json()
 }
-
-/**
- * Returns the correct weather icon filename based on OpenWeatherMap ID and icon code
- * @param {number} id - OpenWeatherMap weather condition code
- * @param {string} iconCode - OpenWeather icon code ("01d", "01n", etc.)
- * @returns {string} - File name of the icon (e.g., cleard.png, raind.png)
- */
-function getWeatherIcon(id, iconCode) {
-    // Determine day or night
-    const suffix = iconCode.endsWith('n') ? 'n.png' : 'd.png';
-
+function getWeatherIcon(id, iconCode){
     // Thunderstorm
-    if (id >= 200 && id <= 232) {
-        if (id === 202 || id === 212 || id === 221) return 'thunderstormrain' + suffix; // heavy + rain
-        if (id === 230 || id === 231) return 'thundersleet' + suffix; // thunder + sleet
-        return 'thunderstorm' + suffix; // normal thunder
+    if(id >= 200 && id <= 232) return 'thunderstorm.png';
+    if(id >= 300 && id <= 321) return 'drizzle.png';
+    if(id >= 500 && id <= 531) return 'rain.png';
+    if(id >= 600 && id <= 622){
+        if(id === 611 || id === 612) return 'sleet.png';
+        if(id === 622) return 'snowthunder.png';
+        return 'snow.png';
     }
-
-    // Drizzle
-    if (id >= 300 && id <= 321) return 'drizzle' + suffix;
-
-    // Rain
-    if (id >= 500 && id <= 531) return 'rain' + suffix;
-
-    // Snow
-    if (id >= 600 && id <= 622) {
-        if (id === 611 || id === 612) return 'sleet' + suffix;
-        if (id === 622) return 'snowthunder' + suffix;
-        return 'snow' + suffix;
+    if(id >= 701 && id <= 781){
+        if(id === 781) return 'tornado.png';
+        if(id === 711 || id === 721 || id === 741) return 'fog.png';
+        if(id === 701) return 'mist.png';
+        if(id === 751 || id === 762 || id === 771) return 'wind.png';
+        return 'atmosphere.png';
     }
-
-    // Atmosphere (fog, mist, tornado)
-    if (id >= 701 && id <= 781) {
-        if (id === 781) return 'tornado' + suffix;
-        if (id === 711 || id === 721 || id === 741) return 'fog' + suffix;
-        if (id === 701) return 'mist' + suffix;
-        if (id === 751 || id === 762 || id === 771) return 'wind' + suffix;
-        return 'atmosphere' + suffix; // generic
+    if(id === 800) return 'clear.png';
+    if(id >= 801 && id <= 804){
+        if(id === 801 || id === 802) return 'partialcloud.png';
+        if(id === 803 || id === 804) return 'cloudy.png';
     }
+    if(id >= 905 && id <= 957) return 'wind.png';
 
-    // Clear sky
-    if (id === 800) return 'clear' + suffix;
-
-    // Clouds
-    if (id >= 801 && id <= 804) {
-        if (id === 801 || id === 802) return 'partialcloud' + suffix; // few / scattered
-        if (id === 803 || id === 804) return 'cloudy' + suffix;        // broken / overcast
-    }
-
-    // Wind codes (905–957)
-    if (id >= 905 && id <= 957) return 'wind' + suffix;
-
-    // Default fallback
-    return 'weatherc' + suffix;
+    return 'weatherc.png'; // fallback
 }
+
 
 
 function getCurrentDate(){
@@ -197,6 +169,7 @@ function showDisplaySection(section){
 
 
 }
+
 
 
 
